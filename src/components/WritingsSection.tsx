@@ -4,10 +4,10 @@ import posthog from "posthog-js";
 import { writings, BLOG_INDEX, type Writing } from "@/data/writings";
 import { playHoverSound } from "@/lib/audio";
 import SectionLabel from "./SectionLabel";
-import DecryptText from "./DecryptText";
+import BlurText from "./BlurText";
 
 function WritingRow({ w, index, show }: { w: Writing; index: number; show: boolean }) {
-  // bump the key on hover so DecryptText replays its scramble
+  // bump the key on hover so BlurText replays its reveal
   const [pass, setPass] = useState(0);
 
   return (
@@ -39,7 +39,7 @@ function WritingRow({ w, index, show }: { w: Writing; index: number; show: boole
             {w.readTime} READ
           </span>
           <span className="writing-row__title block font-mono font-bold tracking-tight leading-snug mb-2" style={{ color: "var(--theme-text-bold)", fontSize: "clamp(1.05rem, 2vw, 1.35rem)" }}>
-            {pass ? <DecryptText key={pass} text={w.title} trigger /> : w.title}
+            {pass ? <BlurText key={pass} text={w.title} trigger /> : w.title}
           </span>
           <span className="block font-mono leading-relaxed max-w-[60ch]" style={{ color: "var(--theme-text-muted)", fontSize: "13.5px" }}>
             {w.summary}

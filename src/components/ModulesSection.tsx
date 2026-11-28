@@ -2,7 +2,7 @@ import { motion } from "framer-motion";
 import { useInView } from "framer-motion";
 import { useRef, type ReactNode } from "react";
 import SectionLabel from "./SectionLabel";
-import DecryptText from "./DecryptText";
+import BlurText from "./BlurText";
 
 
 /* ── Brand icons (Simple Icons via react-icons) ── */
@@ -52,6 +52,31 @@ const iconMap: Record<string, ReactNode> = {
   "AWS / GCP":                <Cloud size={15} strokeWidth={1.5} />,
   "Nginx":                    <SiNginx />,
   "Monitoring (Sentry)":      <SiSentry />,
+};
+
+/* ── Brand colours shown on hover; omitted = monochrome brand, falls back to bold text ── */
+const brandColor: Record<string, string> = {
+  "TypeScript": "#3178C6",
+  "React": "#61DAFB",
+  "Tailwind CSS": "#06B6D4",
+  "Framer Motion": "#0055FF",
+  "UI/UX Design Principles": "#A259FF",
+  "Node.js": "#5FA04E",
+  "PostgreSQL": "#4169E1",
+  "Redis": "#FF4438",
+  "GraphQL APIs": "#E10098",
+  "REST API Design": "#0EA5E9",
+  "Postman": "#FF6C37",
+  "Figma (UI/UX)": "#F24E1E",
+  "Shopify": "#7AB55C",
+  "AI Agents (LangChain, OpenAI)": "#10A37F",
+  "VS Code + Extensions": "#007ACC",
+  "Docker": "#2496ED",
+  "Kubernetes": "#326CE5",
+  "CI/CD (GitHub Actions)": "#2088FF",
+  "AWS / GCP": "#FF9900",
+  "Nginx": "#009639",
+  "Monitoring (Sentry)": "#7553FF",
 };
 
 const categories = [
@@ -126,7 +151,7 @@ function CategoryCard({ category, index }: { category: typeof categories[0]; ind
           className="font-mono font-bold tracking-[0.12em]"
           style={{ fontSize: "18px", color: "var(--theme-text-bold)" }}
         >
-          <DecryptText text={category.title} trigger={isInView} delay={index * 100 + 150} />
+          <BlurText text={category.title} trigger={isInView} delay={index * 100 + 150} />
         </h3>
         <span
           className="font-mono tracking-[0.15em]"
@@ -139,9 +164,9 @@ function CategoryCard({ category, index }: { category: typeof categories[0]; ind
       {/* Skill rows */}
       <div className="flex flex-col gap-[14px]">
         {category.skills.map((skill) => (
-          <div key={skill} className="flex items-center gap-3 min-w-0">
+          <div key={skill} className="skill-row flex items-center gap-3 min-w-0" style={{ "--brand": brandColor[skill] } as React.CSSProperties}>
             <span
-              className="shrink-0 flex items-center justify-center"
+              className="skill-row__icon shrink-0 flex items-center justify-center"
               style={{
                 width: "16px",
                 height: "16px",
@@ -152,7 +177,7 @@ function CategoryCard({ category, index }: { category: typeof categories[0]; ind
               {iconMap[skill] ?? null}
             </span>
             <span
-              className="font-mono truncate"
+              className="skill-row__name font-mono truncate"
               style={{ fontSize: "15px", color: "var(--theme-text-mid)" }}
             >
               {skill}

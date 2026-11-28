@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { experiences, type Experience } from "@/data/experience";
 import { useMediaQuery } from "@/lib/useMediaQuery";
 import SectionLabel from "./SectionLabel";
-import DecryptText from "./DecryptText";
+import BlurText from "./BlurText";
 
 const LABEL = "SEQ_04 // EXPERIENCE";
 const CARD_W = 380;
@@ -120,7 +120,7 @@ function VerticalTimeline() {
   );
 }
 
-/* Desktop: the section pins and vertical scroll drives the track left → right, oldest → newest */
+/* Desktop: the section pins and vertical scroll drives the track left → right, active roles first */
 function HorizontalTimeline() {
   const n = experiences.length;
   const targetRef = useRef<HTMLElement>(null);
@@ -181,7 +181,7 @@ function HorizontalTimeline() {
                   return (
                     <div key={exp.company} className="absolute top-0" style={{ left: i * (CARD_W + GAP) }}>
                       <div className="text-[10px] font-mono tracking-[0.3em] h-4 mb-[7px] whitespace-nowrap" style={{ color: lit ? "var(--theme-text-bold)" : "var(--theme-text-faint)", transition: "color 300ms ease" }}>
-                        {lit ? <DecryptText text={`T+ ${stamp(exp.start)}${exp.current ? " → NOW" : ""}`} trigger /> : `T+ ${stamp(exp.start)}`}
+                        {lit ? <BlurText text={`T+ ${stamp(exp.start)}${exp.current ? " → NOW" : ""}`} trigger /> : `T+ ${stamp(exp.start)}`}
                       </div>
                       <div
                         style={{

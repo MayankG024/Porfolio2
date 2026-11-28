@@ -1,5 +1,5 @@
 // Experience shown on the horizontal timeline (SEQ // EXPERIENCE).
-// To add a role: copy an object. `start` (YYYY-MM) controls order — the timeline sorts oldest → newest automatically.
+// To add a role: copy an object. `start` (YYYY-MM) controls order — active roles are shown first, then newest → oldest.
 // `logo`: a square image in public/logos/. `current: true` shows the ACTIVE badge.
 
 export interface Experience {
@@ -37,7 +37,7 @@ const entries: Experience[] = [
     tags: ["FRONTEND", "BACKEND", "SYSTEMS"],
   },
   {
-    title: "Freelance Web Developer",
+    title: "Freelance Software Engineer",
     company: "Freelance",
     logo: "/logos/freelance.webp",
     meta: "Remote",
@@ -69,4 +69,5 @@ const entries: Experience[] = [
   },
 ];
 
-export const experiences = [...entries].sort((a, b) => a.start.localeCompare(b.start));
+// Active roles lead (newest first), then past roles newest → oldest.
+export const experiences = [...entries].sort((a, b) => Number(!!b.current) - Number(!!a.current) || b.start.localeCompare(a.start));

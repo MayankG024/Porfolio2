@@ -124,7 +124,7 @@
 
 /* ── Light theme overrides ── */
 html.light {
-  --theme-bg: #ffffff;
+  --theme-bg: #faf9f6;
   --theme-text: #1a1a1a;
   --theme-text-bold: #000000;
   --theme-text-dim: rgba(0, 0, 0, 0.5);
@@ -144,22 +144,22 @@ html.light {
   --theme-footer-border: rgba(0, 0, 0, 0.08);
   --theme-corner: rgba(0, 0, 0, 0.4);
 
-  --theme-card-bg: rgba(245, 245, 245, 0.85);       
-  --theme-card-bg-alpha: rgba(245, 245, 245, 0.95); 
-  --theme-card-hover: rgba(245, 245, 245, 1);
+  --theme-card-bg: rgba(244, 242, 236, 0.85);       
+  --theme-card-bg-alpha: rgba(244, 242, 236, 0.95); 
+  --theme-card-hover: rgba(240, 238, 231, 1);
 
-  --theme-nav-bg: rgba(240, 240, 240, 0.92);
+  --theme-nav-bg: rgba(250, 249, 246, 0.92);
   --theme-selection-bg: rgba(0, 0, 0, 0.15);
   --theme-selection-fg: black;
   --theme-dot: rgba(0, 0, 0, 0.5);
   --theme-dot-timeline: rgba(0, 0, 0, 0.6);
   --theme-grid: rgba(0, 0, 0, 0.06);
-  --theme-scrollbar-track: #ffffff;
+  --theme-scrollbar-track: #faf9f6;
   --theme-scrollbar-thumb: rgba(0, 0, 0, 0.15);
   --theme-scrollbar-hover: rgba(0, 0, 0, 0.3);
 
-  --theme-vignette: rgba(255, 255, 255, 0.45);
-  --theme-vignette-edge: rgba(255, 255, 255, 0.82);
+  --theme-vignette: rgba(250, 249, 246, 0.45);
+  --theme-vignette-edge: rgba(250, 249, 246, 0.82);
 
   --theme-timeline-start: rgba(0, 0, 0, 0.2);
   --theme-timeline-end: rgba(0, 0, 0, 0.02);
@@ -560,4 +560,127 @@ button:focus-visible {
   }
   .packet-track__dot { display: none; }
   .project-media img { transition: filter 200ms ease; transform: none !important; }
+}
+
+/* Blur-text reveal: glyphs resolve from a soft-focus blur */
+.blur-wait,
+.blur-in { display: inline-block; }
+.blur-wait { opacity: 0; }
+.blur-in { animation: blur-in 560ms var(--ease-out-strong) both; }
+@keyframes blur-in {
+  0% { opacity: 0; filter: blur(10px); transform: translateY(-0.35em); }
+  55% { opacity: 0.55; filter: blur(3px); transform: translateY(0.04em); }
+  100% { opacity: 1; filter: blur(0); transform: none; }
+}
+
+/* Skills: brand colour on hover (--brand set per row) */
+.skill-row__icon,
+.skill-row__name { transition: color 260ms var(--ease-out-strong), filter 260ms var(--ease-out-strong); }
+@media (hover: hover) and (pointer: fine) {
+  .skill-row:hover .skill-row__icon { color: var(--brand, var(--theme-text-bold)) !important; filter: drop-shadow(0 0 6px color-mix(in srgb, var(--brand, transparent) 45%, transparent)); }
+  .skill-row:hover .skill-row__name { color: var(--theme-text-bold) !important; }
+}
+
+/* ── How I build: beam, nodes, stage drawings ── */
+.pd-beam {
+  background: linear-gradient(90deg, var(--theme-text-faint), var(--theme-text-bold));
+  box-shadow: 0 0 8px var(--theme-glow);
+}
+.pd-beam__head {
+  width: 40px;
+  height: 3px;
+  margin: -1px 0 0 -40px;
+  background: linear-gradient(90deg, transparent, var(--theme-text-bold));
+  filter: blur(0.5px);
+  box-shadow: 0 0 14px var(--theme-glow);
+}
+.pd-node {
+  position: absolute;
+  top: 5px;
+  width: 7px;
+  height: 7px;
+  margin-left: -3.5px;
+  border: 1px solid var(--theme-dot-timeline);
+  background: var(--theme-bg);
+  transition: background-color 250ms ease, box-shadow 400ms var(--ease-out-strong);
+}
+.pd-node[data-on="true"] { background: var(--theme-text-bold); box-shadow: 0 0 12px var(--theme-glow); }
+.pd-node__drop {
+  position: absolute;
+  left: 2px;
+  top: 6px;
+  width: 1px;
+  height: 22px;
+  background: var(--theme-text-mid);
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform 300ms var(--ease-out-strong) 80ms;
+}
+.pd-node[data-on="true"] .pd-node__drop { transform: scaleY(1); }
+
+.pd-card { border-color: var(--theme-border-faint); transition: border-color 500ms ease, background-color 0.4s ease-out; }
+.pd-card[data-on="true"] { border-color: var(--theme-border); }
+.pd-fuse {
+  position: absolute;
+  left: -1px;
+  right: -1px;
+  top: -1px;
+  height: 1px;
+  background: linear-gradient(90deg, var(--theme-text-bold), var(--theme-text-faint));
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 900ms var(--ease-in-out-strong);
+}
+.pd-card[data-on="true"] .pd-fuse { transform: scaleX(1); }
+.pd-title { color: var(--theme-text-dim); transition: color 500ms ease; }
+.pd-card[data-on="true"] .pd-title { color: var(--theme-text-bold); }
+.pd-status { color: var(--theme-text-faint); transition: color 400ms ease; }
+.pd-card[data-on="true"] .pd-status { color: var(--theme-text-bold); }
+.pd-status__dot { width: 5px; height: 5px; border-radius: 9999px; background: var(--theme-text-faint); transition: background-color 400ms ease, box-shadow 400ms ease; }
+.pd-card[data-on="true"] .pd-status__dot { background: #22c55e; box-shadow: 0 0 6px rgba(74, 222, 128, 0.8); }
+
+.pd-stage {
+  position: relative;
+  padding: 10px 6px;
+  border: 1px dashed var(--theme-border-faint);
+  background-image:
+    linear-gradient(var(--theme-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--theme-grid) 1px, transparent 1px);
+  background-size: 12px 12px;
+  background-position: -1px -1px;
+}
+.pd-stage svg { stroke: var(--theme-text); overflow: visible; }
+.pd-stage .pd-bold { stroke: var(--theme-text-bold); }
+.pd-stage .pd-solid { fill: var(--theme-text-bold); stroke: none; }
+.pd-stage .pd-label { fill: var(--theme-text-label); stroke: none; font: 9px var(--app-font-mono); letter-spacing: 0.1em; text-anchor: middle; }
+
+.pd-draw { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1000ms var(--ease-in-out-strong) var(--d, 0ms); }
+.pd-fade { opacity: 0; transition: opacity 500ms ease var(--d, 0ms); }
+.pd-rise {
+  fill: color-mix(in srgb, var(--theme-text-bold) 10%, transparent);
+  stroke: var(--theme-text-mid);
+  transform: scaleY(0);
+  transition: transform 650ms var(--ease-out-strong) var(--d, 0ms);
+}
+.pd-card[data-on="true"] .pd-draw { stroke-dashoffset: 0; }
+.pd-card[data-on="true"] .pd-fade { opacity: 1; }
+.pd-card[data-on="true"] .pd-rise { transform: scaleY(1); }
+.pd-card[data-on="true"] .pd-rise:last-of-type { fill: color-mix(in srgb, var(--theme-text-bold) 22%, transparent); }
+
+/* ambient loops once a stage is live */
+.pd-spin, .pd-scan { transform-box: view-box; }
+.pd-card[data-on="true"] .pd-spin { animation: pd-spin 16s linear infinite; }
+.pd-card[data-on="true"] .pd-orbit { animation-duration: 4.5s; }
+.pd-card[data-on="true"] .pd-flow { stroke-dasharray: 3 9; animation: pd-flow 1.4s linear infinite; }
+.pd-card[data-on="true"] .pd-scan { animation: pd-scan 2.8s var(--ease-in-out-strong) infinite alternate; }
+.pd-card[data-on="true"] .pd-blink { animation: blink 1s step-end infinite; }
+.pd-root[data-run="false"] * { animation-play-state: paused !important; }
+@keyframes pd-spin { to { transform: rotate(360deg); } }
+@keyframes pd-flow { to { stroke-dashoffset: -12; } }
+@keyframes pd-scan { from { transform: translateX(-26px); } to { transform: translateX(26px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .blur-in { animation: none; }
+  .pd-draw, .pd-fade, .pd-rise, .pd-fuse, .pd-node__drop { transition: none !important; }
+  .pd-card .pd-spin, .pd-card .pd-flow, .pd-card .pd-scan, .pd-card .pd-blink { animation: none !important; }
 }

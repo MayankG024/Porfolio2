@@ -12,21 +12,15 @@ export interface Testimonial {
 
 export const testimonials: Testimonial[] = [
   {
-    quote: "", // TODO: paste real feedback
-    author: "TODO_NAME",
-    role: "ROLE, COMPANY",
+    quote: "Mayank has been a genuinely reliable developer to work with. His work speaks for itself, and I particularly value his honest product insights and ability to take ownership from start to finish. Looking forward to building and achieving more together!",
+    author: "Vijay Kulkarni",
+    role: "FOUNDER, DILIGENT GROWTH",
     avatar: "male",
   },
   {
-    quote: "", // TODO: paste real feedback
-    author: "TODO_NAME",
-    role: "ROLE, COMPANY",
+    quote: "We worked on an e-commerce website with Mayank. Since the beginning of the project until the hand-over his confidence was always shining. He executed every single design, even the complex ones, and despite the limitations of Shopify found solutions to every bottleneck and always had a can-do attitude. He was really understanding despite the delays and feedback from the client. We really appreciate how organised he was, especially with the handover. And the execution was just how we hoped for. Looking forward to working on more exciting and challenging projects with him.",
+    author: "Tanvi Dhanecha",
+    role: "FOUNDER, ONMO DESIGN CO.",
     avatar: "female",
-  },
-  {
-    quote: "", // TODO: paste real feedback
-    author: "TODO_NAME",
-    role: "ROLE, COMPANY",
-    avatar: "male",
   },
 ];

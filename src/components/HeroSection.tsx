@@ -54,6 +54,7 @@ function TranslationCycle({ sequence, delay = 300, interval = 800 }: { sequence:
 
 export default function HeroSection() {
   const wide = useMediaQuery("(min-width: 1024px)");
+  const tablet = useMediaQuery("(min-width: 768px)"); // phones skip the portrait entirely
   const posXRef = useRef<HTMLDivElement>(null);
   const posYRef = useRef<HTMLDivElement>(null);
 
@@ -227,7 +228,7 @@ export default function HeroSection() {
           </motion.div>
         </div>
 
-        {!wide && (
+        {!wide && tablet && (
           <motion.div
             initial={{ opacity: 0, scale: 0.97 }}
             animate={{ opacity: 1, scale: 1 }}

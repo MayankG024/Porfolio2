@@ -1,8 +1,8 @@
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
-import DecryptText from "./DecryptText";
+import BlurText from "./BlurText";
 
-// The "SEQ_0N // SYS.X" header used by every section; decrypts once when it scrolls into view.
+// The "SEQ_0N // SYS.X" header used by every section; resolves once when it scrolls into view.
 export default function SectionLabel({ text, className = "mb-12", children }: { text: string; className?: string; children?: React.ReactNode }) {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-100px" });
@@ -16,7 +16,7 @@ export default function SectionLabel({ text, className = "mb-12", children }: { 
       className={`flex items-center gap-3 ${className}`}
     >
       <div className="w-[7px] h-[7px] rounded-full" style={{ background: "var(--theme-dot)" }} />
-      <DecryptText text={text} trigger={isInView} className="text-[11.5px] tracking-[0.3em] font-mono" style={{ color: "var(--theme-text-label)" }} />
+      <BlurText text={text} trigger={isInView} className="text-[11.5px] tracking-[0.3em] font-mono" style={{ color: "var(--theme-text-label)" }} />
       {children}
     </motion.div>
   );

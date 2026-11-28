@@ -442,7 +442,7 @@ export default function GalaxyBackground({ scrollY, mouseX, mouseY, theme: propT
           position: "absolute",
           inset: 0,
           background:
-            `radial-gradient(ellipse 75% 60% at 60% 52%, transparent 25%, rgba(255, 255, 255, 0.45) 65%, rgba(255, 255, 255, 0.82) 100%)`,
+            `radial-gradient(ellipse 75% 60% at 60% 52%, transparent 25%, rgba(250, 249, 246, 0.45) 65%, rgba(250, 249, 246, 0.82) 100%)`,
           pointerEvents: "none",
           opacity: theme === "light" ? 1 : 0,
           transition: "opacity 0.7s ease",

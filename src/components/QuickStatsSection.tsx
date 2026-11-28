@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
 import { useInView } from "framer-motion";
 import { useRef } from "react";
-import DecryptText from "./DecryptText";
+import BlurText from "./BlurText";
 import CountUp from "./CountUp";
 
 
@@ -47,15 +47,15 @@ export default function QuickStatsSection() {
                   <CountUp start={0.0} end={2.0} decimals={1} suffix="+ Years" trigger={isInView} delay={150} />
                 ) : stat.label === "EDUCATION" ? (
                   <>
-                    <DecryptText text="Bachelor's" trigger={isInView} delay={250} />
+                    <BlurText text="Bachelor's" trigger={isInView} delay={250} />
                     <br />
-                    <DecryptText text="Computer Science" trigger={isInView} delay={250} />
+                    <BlurText text="Computer Science" trigger={isInView} delay={250} />
                   </>
                 ) : stat.label === "LANGUAGES" ? (
                   <>
-                    <DecryptText text="English" trigger={isInView} delay={350} />
+                    <BlurText text="English" trigger={isInView} delay={350} />
                     <br />
-                    <DecryptText text="Hindi" trigger={isInView} delay={350} />
+                    <BlurText text="Hindi" trigger={isInView} delay={350} />
                   </>
                 ) : (
                   stat.value
